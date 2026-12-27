@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: node
+    plan: free
+    buildCommand: npm run build:prod
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 24.18.0
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SIM_INTERVAL_MS
+        value: "2500"
